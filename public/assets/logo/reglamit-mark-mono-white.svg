@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 180 610 450" width="610" height="450">
+  <defs>
+    <linearGradient id="bowl" x1="365" y1="200" x2="760" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#C9DAFF"/>
+      <stop offset="1" stop-color="#6E9BFF"/>
+    </linearGradient>
+    <linearGradient id="legLight" x1="445" y1="458" x2="690" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E6BFF"/>
+      <stop offset="1" stop-color="#8FB4FF"/>
+    </linearGradient>
+    <linearGradient id="legDark" x1="560" y1="458" x2="790" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1340D8"/>
+      <stop offset="1" stop-color="#2F6BFF"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="220" y1="0" x2="540" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7B6CFF"/>
+      <stop offset="0.6" stop-color="#3F8CFF"/>
+      <stop offset="1" stop-color="#3F8CFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M272 290 H350 L385 322 H460"/>
+    <path d="M245 357 H300 L325 342 H365 L390 368 H480"/>
+    <path d="M340 392 H400 L425 410 H530"/>
+    <path d="M228 422 H315 L338 440 H530"/>
+    <path d="M272 470 H395 L417 490 H510"/>
+    <path d="M312 532 H362 L385 512 H495"/>
+  </g>
+  <g fill="#5B7CFF">
+    <circle cx="272" cy="290" r="11" fill="#FFFFFF"/>
+    <circle cx="460" cy="322" r="11" fill="#FFFFFF"/>
+    <circle cx="245" cy="357" r="11" fill="#FFFFFF"/>
+    <circle cx="480" cy="368" r="11" fill="#FFFFFF"/>
+    <circle cx="340" cy="392" r="11" fill="#FFFFFF"/>
+    <circle cx="228" cy="422" r="11" fill="#FFFFFF"/>
+    <circle cx="272" cy="470" r="11" fill="#FFFFFF"/>
+    <circle cx="312" cy="532" r="11" fill="#FFFFFF"/>
+  </g>
+
+  <path fill="#FFFFFF" d="M555 458 H650 L792 610 H697 Z"/>
+  <path fill="#FFFFFF" d="M445 458 H555 L697 610 H590 Z"/>
+  <path fill="#FFFFFF" d="M365 200 H600 C690 200 762 262 762 330 C762 400 694 458 605 458 H445 L510 395 H592 C628 395 652 366 652 330 C652 294 628 265 592 265 H440 Z"/>
+</svg>
