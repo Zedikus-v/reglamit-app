@@ -17,6 +17,18 @@
     });
   }
 
+  document.querySelectorAll(".nav-drop").forEach(function (drop) {
+    var trigger = drop.querySelector(".nav-link");
+    if (!trigger) return;
+    var setOpen = function (open) { trigger.setAttribute("aria-expanded", open ? "true" : "false"); };
+    drop.addEventListener("mouseenter", function () { setOpen(true); });
+    drop.addEventListener("mouseleave", function () { setOpen(false); });
+    drop.addEventListener("focusin", function () { setOpen(true); });
+    drop.addEventListener("focusout", function (event) {
+      if (!drop.contains(event.relatedTarget)) setOpen(false);
+    });
+  });
+
   requestAnimationFrame(function () {
     setTimeout(function () {
       document.querySelectorAll("[data-animate]").forEach(function (el) { el.classList.add("is-ready"); });
@@ -42,9 +54,10 @@
       if (!ok) return;
       var v = function (n) { return (form.elements[n] && form.elements[n].value.trim()) || ""; };
       var body = "Имя: " + (v("name") || "—") + "\nТелефон: " + (v("phone") || "—") + "\nКомпания: " + (v("company") || "—") + "\nЗадача: " + (v("topic") || "—") + "\nКомментарий: " + (v("comment") || "—") + "\nСтраница: " + document.title;
-      fetch("/api/leads", {
+      fetch("/api/leads/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        keepalive: true,
         body: JSON.stringify({ name: v("name"), phone: v("phone"), company: v("company"), topic: v("topic"), comment: v("comment"), page: document.title })
       }).catch(function () {});
       window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Заявка с сайта: " + (v("topic") || "Заявка")) + "&body=" + encodeURIComponent(body);

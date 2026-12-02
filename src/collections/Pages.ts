@@ -17,6 +17,7 @@ export const Pages: CollectionConfig = {
       name: 'html',
       type: 'textarea',
       required: true,
+      maxLength: 1000000,
       admin: { description: 'Разметка основного содержимого страницы. Классы оформления лучше не менять.' },
     },
   ],

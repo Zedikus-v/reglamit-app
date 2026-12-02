@@ -15,11 +15,22 @@ const navActive: Record<string, string> = {
 function withActive(header: string, slug: string) {
   const id = navActive[slug]
   if (!id) return header
-  if (id === 'nav-oracle') {
-    return header.replace(
-      'id="nav-oracle" href="/ai-oracle/" class="oracle-pill hidden md:inline-flex"',
-      'id="nav-oracle" href="/ai-oracle/" class="oracle-pill hidden md:inline-flex is-active"',
-    )
+  if (slug === 'ai-agents' || slug === 'ai-automation' || slug === 'ai-oracle') {
+    const item = {
+      'ai-agents': ['nav-ai-agents', '/ai-agents/', 'm-nav-ai-agents'],
+      'ai-automation': ['nav-ai-automation', '/ai-automation/', 'm-nav-ai-automation'],
+      'ai-oracle': ['nav-oracle', '/ai-oracle/', 'm-nav-oracle'],
+    }[slug]
+    return header
+      .replace('id="nav-ai" class="nav-link "', 'id="nav-ai" class="nav-link is-active"')
+      .replace(`id="${item[0]}" href="${item[1]}" class="nav-drop__link "`, `id="${item[0]}" href="${item[1]}" class="nav-drop__link is-active"`)
+      .replace(`id="${item[2]}" href="${item[1]}" class="m-link m-sub "`, `id="${item[2]}" href="${item[1]}" class="m-link m-sub is-active"`)
+  }
+  if (slug === 'bitrix24') {
+    return header
+      .replace('id="nav-bitrix24" href="/bitrix24/" class="nav-link "', 'id="nav-bitrix24" href="/bitrix24/" class="nav-link is-active"')
+      .replace('id="nav-bitrix-impl" href="/bitrix24/" class="nav-drop__link "', 'id="nav-bitrix-impl" href="/bitrix24/" class="nav-drop__link is-active"')
+      .replace('id="m-nav-bitrix24" href="/bitrix24/" class="m-link m-sub "', 'id="m-nav-bitrix24" href="/bitrix24/" class="m-link m-sub is-active"')
   }
   return header
     .replace(`id="${id}" href="/${slug === 'uk' ? 'industries' : slug}/" class="nav-link "`, `id="${id}" href="/${slug === 'uk' ? 'industries' : slug}/" class="nav-link is-active"`)

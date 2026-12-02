@@ -6,7 +6,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="theme-color" content="#050B1F" />
         <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
-        <link rel="stylesheet" href="/assets/site.css" />
+        <link rel="stylesheet" href="/assets/site.css?v=20261202b" />
       </head>
       <body className="bg-paper text-ink font-sans antialiased">
         {children}
