@@ -424,17 +424,15 @@
         website: form.elements.website.value
       };
       UTM_KEYS.forEach(function (key) { payload[key] = utm[key] || ''; });
-      var endpoint = form.getAttribute('data-endpoint') || 'lead.php';
+      var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      var endpoint = local ? (form.getAttribute('data-endpoint') || '/konstruktor/lead/') : '/lead.php';
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (response) { return response.json().then(function (body) { return { ok: response.ok && body && body.ok, body: body }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error('fail');
           if (emailOn) goal('konstr_email_solution');
           goal('konstr_lead_ok', { situation: state.s, industry: state.i, process: state.p });
-          var doneChoice = document.getElementById('k-done-choice');
-          if (doneChoice) doneChoice.textContent = result ? result.title : '';
-          form.querySelector('.form-done').hidden = false;
-          form.querySelector('.form-fail').hidden = true;
+          location.assign('/zayavka/');
         })
         .catch(function () {
           goal('konstr_lead_error', { error: 'send' });

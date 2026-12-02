@@ -14,8 +14,10 @@ export const metadata: Metadata = {
 function withActive(header: string) {
   return header
     .replace('id="nav-bitrix24" href="/bitrix24/" class="nav-link "', 'id="nav-bitrix24" href="/bitrix24/" class="nav-link is-active"')
-    .replace('id="nav-konstruktor" href="/konstruktor/" class="nav-drop__link "', 'id="nav-konstruktor" href="/konstruktor/" class="nav-drop__link is-active"')
+    .replace('id="nav-konstruktor" href="/konstruktor/" class="nav-drop__link ', 'id="nav-konstruktor" href="/konstruktor/" class="nav-drop__link is-active ')
     .replace('id="m-nav-konstruktor" href="/konstruktor/" class="m-link m-sub "', 'id="m-nav-konstruktor" href="/konstruktor/" class="m-link m-sub is-active"')
+    .replace('id="nav-useful-konstruktor" href="/konstruktor/" class="nav-drop__link ', 'id="nav-useful-konstruktor" href="/konstruktor/" class="nav-drop__link is-active ')
+    .replace('id="m-nav-useful-konstruktor" href="/konstruktor/" class="m-link m-sub "', 'id="m-nav-useful-konstruktor" href="/konstruktor/" class="m-link m-sub is-active"')
 }
 
 export default function KonstruktorPage() {
@@ -34,7 +36,7 @@ export default function KonstruktorPage() {
         }}
       />
       <Script src="/assets/konstruktor/resolve.js" strategy="afterInteractive" />
-      <Script src="/assets/konstruktor/konstruktor.js" strategy="afterInteractive" />
+      <Script src="/assets/konstruktor/konstruktor.js?v=20261202d" strategy="afterInteractive" />
     </>
   )
 }

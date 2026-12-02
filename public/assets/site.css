@@ -34,3 +34,26 @@
 @media (min-width:1024px){.h1.h1-compact{font-size:48px}}
 @media (min-width:1024px){.hero-aside{margin-top:2.75rem}}
 @media (max-width:700px){.h2.own-title .keep{font-size:clamp(22px,6.6vw,32px)}}
+.hub-grid{display:grid;gap:16px}
+@media (min-width:768px){.hub-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.hub-grid.cols-3{grid-template-columns:1fr 1fr 1fr}}
+.hub-card{display:flex;flex-direction:column;height:100%;padding:1.35rem 1.3rem;border-radius:24px;background:#fff;border:1px solid #d5deef;color:#0b1b4d}
+a.hub-card:hover{border-color:#2f6bff}
+.hub-kicker{color:#2f6bff;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.hub-card b{display:block;margin-top:.45rem;font-family:Manrope,sans-serif;font-size:22px;line-height:1.2}
+.hub-card p{margin-top:.7rem;color:#4a5a85;line-height:1.55}
+.hub-go{margin-top:auto;padding-top:1.1rem;color:#2f6bff;font-weight:700}
+.offer-list{margin-top:1.5rem;padding:1rem 1.15rem;border-radius:18px;background:rgba(47,107,255,.12);border:1px solid rgba(47,107,255,.35)}
+.offer-list b{color:#8eb0ff}
+.offer-list ul{margin-top:.7rem}
+.offer-list li{margin-top:.45rem;color:#d5deef;line-height:1.5}
+.offer-list a{color:#fff;text-decoration:underline}
+.nav-card{left:0;transform:none;width:360px;min-width:360px;max-height:none;overflow:visible;grid-template-columns:1fr;gap:2px;padding:8px 8px 6px;background:#fff;border:1px solid #e6ebf5;border-radius:18px;box-shadow:0 18px 50px -24px rgba(11,27,77,.45)}
+.nav-card .svc-item{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;white-space:normal;color:#0b1b4d;padding:8px 8px;border-radius:12px}
+.nav-card .svc-item b{display:block;font-family:Manrope,sans-serif;font-size:15px;font-weight:700;line-height:1.3;color:#12304f}
+.nav-card .svc-tx span{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.35;color:#5c6b8a}
+.nav-card .svc-item:hover,.nav-card .svc-item.is-active{background:#f3f6fb;color:#0b1b4d}
+.svc-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#eef3ff;color:#2f6bff}
+.svc-ic svg{width:18px;height:18px}
+.nav-card .svc-all{display:flex;align-items:center;gap:6px;margin:2px 8px 4px;padding:10px 4px 6px;border-top:1px solid #e6ebf5;border-radius:0;background:transparent;color:#2f6bff;font-weight:700;white-space:normal}
+.nav-card .svc-all:hover,.nav-card .svc-all.is-active{background:transparent;color:#1d4ed8}
